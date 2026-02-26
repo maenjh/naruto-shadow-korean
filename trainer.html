@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>손동작 트레이너</title>
+  <link rel="stylesheet" href="trainer.css">
+</head>
+
+<body>
+<div class="container">
+  <h1>손동작 트레이너</h1>
+  <p class="subtitle">샘플을 녹화하고, 모델을 학습한 뒤, 테스트하고 내보내세요.</p>
+
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-label">샘플 녹화</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-label">모델 학습</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-label">테스트 및 내보내기</div></div>
+  </div>
+
+  <div class="video-wrap">
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas"></canvas>
+    <div id="rec-badge" class="recording-badge">● 녹화</div>
+  </div>
+
+  <!-- Collect -->
+  <div class="section">
+    <div class="section-title">샘플 수집</div>
+    <div class="rec-row">
+      <button type="button" id="btn-rec-clone" class="rec-btn">클론 제스처 녹화 <span class="key">1</span></button>
+      <button type="button" id="btn-rec-other" class="rec-btn">다른 자세 녹화 <span class="key">2</span></button>
+    </div>
+    <div class="sample-counts">
+      클론 제스처: <span id="count-clone">0</span> &nbsp;·&nbsp; 다른 자세: <span id="count-other">0</span>
+    </div>
+  </div>
+
+  <!-- Train -->
+  <div class="section">
+    <div class="section-title">학습 &amp; 테스트</div>
+    <div class="conf-bar-wrap">
+      <div class="conf-bar"><div id="conf-fill" class="conf-fill"></div></div>
+      <span id="conf-label" class="conf-label">0%</span>
+    </div>
+    <button type="button" id="btn-train" class="train-btn">모델 학습</button>
+    <p id="train-status" class="status">각 클래스당 최소 50개 샘플을 수집한 뒤 학습하세요.</p>
+  </div>
+
+  <!-- Utilities -->
+  <div class="section">
+    <div class="section-title">데이터 &amp; 모델</div>
+    <div class="util-row">
+      <button type="button" id="btn-export-data" class="util-btn">데이터 내보내기 (.json)</button>
+      <button type="button" id="btn-import-data" class="util-btn">데이터 가져오기</button>
+      <button type="button" id="btn-save-model" class="util-btn">모델 저장</button>
+      <button type="button" id="btn-clear-data" class="util-btn danger">모든 데이터 삭제</button>
+    </div>
+    <input type="file" id="import-data-input" accept=".json" hidden>
+  </div>
+</div>
+
+<!-- TensorFlow.js -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+
+<!-- MediaPipe -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js"></script>
+
+<!-- Trainer -->
+<script src="trainer.js"></script>
+</body>
+</html>

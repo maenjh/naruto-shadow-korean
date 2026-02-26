@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나루토 분신술</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>나루토 분신술</h1>
+
+      <div id="confidence-container" class="confidence-container">
+        <div class="confidence-text">신뢰도:</div>
+        <div class="confidence">0%</div>
+      </div>
+
+      <div id="error" class="error hidden"></div>
+
+      <div class="video-container">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas"></canvas>
+
+        <!-- Overlay button -->
+        <button class="video-overlay-btn">
+          <img id="overlayImg" src="assets/state-1.png" data-state="1" alt="오버레이 버튼" />
+        </button>
+      </div>
+
+      <button type="button" id="btn-reset-clones" class="reset-clone-btn">분신 리셋</button>
+    </div>
+  </div>
+
+  <!-- TensorFlow.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+
+  <!-- MediaPipe Core -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+  <!-- MediaPipe Models -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+
+  <!-- Javascript -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Ignore model weights and binary artifacts
+*.bin
+*.weights.bin
+
+# Optional common ML artifacts (safety for new repos)
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+*.h5
+*.pb
+
+# Exclude exported gesture model manifest
+gesture-model.json
+
+.DS_Store
